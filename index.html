@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Подборка лучших фильмов и сериалов — клуб, чат и профиль в стиле Luna, Classic, Y2K и скевоморфизма">
+    <title>Фильмы и сериалы // Клуб и Чат</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" type="image/jpeg" href="images/favicon.jpg">
+</head>
+<body>
+    <div class="y2k-grid-bg" aria-hidden="true"></div>
+
+    <div class="site-shell">
+        <!-- Верхняя хромированная шапка в духе Y2K + Luna -->
+        <header class="chrome-header">
+            <div class="brand-block">
+                <div class="gloss-orb">▶</div>
+                <div>
+                    <div class="brand-title">KINO // ARCHIVE 200X</div>
+                    <div class="brand-sub">Luna · Classic · Y2K · Skeuomorphic Portal</div>
+                </div>
+            </div>
+
+            <nav class="tab-bar" aria-label="Разделы сайта">
+                <button class="skeuo-btn active" type="button" data-view="catalog">Фильмы</button>
+                <button class="skeuo-btn" type="button" data-view="club">Чат и клуб</button>
+                <button class="skeuo-btn" type="button" data-view="account">Аккаунт</button>
+                <a class="skeuo-btn private-nav" id="private-nav" href="private-room/" hidden>Личная переписка 🔒</a>
+            </nav>
+
+            <div class="session-badge" id="session-badge">Гость</div>
+        </header>
+
+        <!-- Подпанель фильтров (Classic bevel) -->
+        <div class="bevel-toolbar" id="filter-bar">
+            <span class="toolbar-label">Фильтр:</span>
+            <button class="classic-chip active" type="button" data-genre="all">Все</button>
+            <button class="classic-chip" type="button" data-genre="drama">Драма</button>
+            <button class="classic-chip" type="button" data-genre="scifi">Фантастика</button>
+            <button class="classic-chip" type="button" data-genre="comedy">Комедия</button>
+            <span class="toolbar-spacer"></span>
+            <a class="classic-link" href="#green-mile">Зелёная миля</a>
+            <a class="classic-link" href="#forrest-gump">Форрест Гамп</a>
+            <a class="classic-link" href="#interstellar">Интерстеллар</a>
+            <a class="classic-link" href="#intouchables">1+1</a>
+        </div>
+
+        <!-- РАЗДЕЛ 1: ФИЛЬМЫ -->
+        <main id="view-catalog" class="view-section active">
+            <section class="luna-panel hero-strip">
+                <div class="luna-bar">
+                    <span>Подборка лучших фильмов и сериалов для вас</span>
+                    <span class="led-dot">ONLINE</span>
+                </div>
+                <div class="classic-body hero-copy">
+                    <h1>Подборка лучших фильмов и сериалов для вас</h1>
+                    <p>Ламповый каталог с объёмными панелями Windows Classic, глянцевыми акцентами Y2K и живым обсуждением.</p>
+                </div>
+            </section>
+
+            <section class="cards-stack" id="movies-stack"></section>
+        </main>
+
+        <!-- РАЗДЕЛ 2: ЧАТ И КЛУБ -->
+        <section id="view-club" class="view-section">
+            <div class="club-grid">
+                <div class="luna-panel">
+                    <div class="luna-bar">
+                        <span>Клубный чат // Обсуждение фильмов</span>
+                        <span>LOCAL</span>
+                    </div>
+                    <div class="classic-body">
+                        <div class="chat-feed" id="chat-feed"></div>
+                        <form class="chat-form" id="chat-form">
+                            <input class="inset-input" id="chat-text" type="text" placeholder="Написать сообщение в клуб..." required>
+                            <button class="skeuo-btn accent" type="submit">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+
+                <aside class="luna-panel">
+                    <div class="luna-bar"><span>Сейчас в треде</span></div>
+                    <div class="classic-body side-notes">
+                        <div class="inset-box">
+                            <strong>Зелёная миля</strong>
+                            <p>Разбор сцены в блоке смертников и саундтрека.</p>
+                        </div>
+                        <div class="inset-box">
+                            <strong>Интерстеллар</strong>
+                            <p>Споры про планету Миллер и таймлайн.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- РАЗДЕЛ 3: ЗАКРЫТЫЙ АККАУНТ -->
+        <section id="view-account" class="view-section">
+            <div class="club-grid">
+                <div class="luna-panel">
+                    <div class="luna-bar"><span>Личный аккаунт // Вход</span><span>PRIVATE</span></div>
+                    <div class="classic-body">
+                        <form class="auth-form" id="auth-form">
+                            <label class="field-label">Логин<input class="inset-input" id="auth-username" type="text" autocomplete="username" required></label>
+                            <label class="field-label">Пароль<input class="inset-input" id="auth-password" type="password" autocomplete="current-password" required></label>
+                            <button class="skeuo-btn accent" type="submit">Войти</button>
+                            <button class="skeuo-btn" id="logout-button" type="button" hidden>Выйти</button>
+                            <p class="muted" id="auth-status" role="status">Доступ только для двух заранее созданных аккаунтов.</p>
+                        </form>
+                    </div>
+                </div>
+                <div class="luna-panel">
+                    <div class="luna-bar"><span>Статус доступа</span></div>
+                    <div class="classic-body" id="profile-card"><p class="muted">Вы не вошли в личный аккаунт.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="classic-footer">
+            <span>KINO // ARCHIVE 200X</span>
+            <span>Luna · Windows Classic · Y2K · Skeuomorphism</span>
+        </footer>
+    </div>
+
+    <script>
+        const MOVIES = [
+            {
+                id: 'green-mile',
+                title: 'Зелёная миля',
+                genre: 'drama',
+                meta: '1999 · Драма',
+                img: 'images/mila.jpg',
+                url: 'https://vkvideo.ru/video-56028029_456250111',
+                body: 'Действие происходит в 1932 году в тюрьме «Холодная гора». «Зелёной милей» называют блок смертников из-за зелёного линолеума на полу — это путь к электрическому стулу. Повествование ведётся от лица Пола Эджкомба, старшего надзирателя блока. В тюрьму прибывает Джон Коффи — огромный мужчина, осуждённый за изнасилование и убийство двух девочек-близняшек. При этом Коффи кажется неспособным на жестокость: он кроток, словно ребёнок, и обладает сверхъестественными способностями — может исцелять и чувствовать чужую боль. На фоне рутинной и тяжёлой работы надзирателей разворачиваются драматические события: проявляются жестокость и подлость (например, со стороны надзирателя Перси Уэтмора), происходят чудеса, вскрывается правда о преступлении. История поднимает темы справедливости, милосердия, вины и искупления.'
+            },
+            {
+                id: 'forrest-gump',
+                title: 'Форрест Гамп',
+                genre: 'comedy',
+                meta: '1994 · Драма / Комедия',
+                img: 'images/gamp.jpg',
+                url: 'https://vkvideo.ru/video-220018529_456243272',
+                body: 'Форрест Гамп — парень с невысоким IQ из маленького городка в Алабаме, который невольно становится участником важнейших событий американской истории второй половины XX века. Он играет в футбол, служит во Вьетнаме, становится чемпионом по настольному теннису, запускает успешный креветочный бизнес и покоряет страну многомесячным забегом. Сквозная линия — его чувства к подруге детства Дженни. История подаётся как рассказ Форреста людям, которые садятся к нему на скамейку на автобусной остановке.',
+                keywords: 'Сцена с летящим пёрышком в начале и в конце, фраза «Жизнь — как коробка шоколадных конфет…», кроссовки «Nike» и бег через всю Америку.'
+            },
+            {
+                id: 'interstellar',
+                title: 'Интерстеллар',
+                genre: 'scifi',
+                meta: '2014 · Фантастика',
+                img: 'images/3.jpg',
+                url: 'https://vkvideo.ru/video-220018529_456243270',
+                body: 'Действие разворачивается в антиутопическом будущем, где Земля переживает катастрофу: учёные обнаружили недалеко от Сатурна кротовую нору (червоточину), которая ведёт в другую галактику. Это шанс найти для людей новый дом. Купера назначают пилотом экспедиции на корабле «Эндюранс». В команду входят дочь профессора Бренда Амелия, физик Ромилли, географ Дойл и роботы ТАРС и КЕЙС. Миссия проходит через ряд испытаний. На одной из планет (Миллер) из-за мощного гравитационного поля чёрной дыры время сильно замедлено: пока команда исследует мир, на Земле и на корабле проходит 23 года.'
+            },
+            {
+                id: 'intouchables',
+                title: '1+1',
+                genre: 'comedy',
+                meta: '2011 · Комедия / Драма',
+                img: 'images/1+1.jpg',
+                url: 'https://vkvideo.ru/video-220018529_456243270',
+                body: 'В центре сюжета — парализованный после аварии на параплане богатый аристократ Филипп (его сыграл Франсуа Клюзе). Он ищет помощника для ухода, и из всех кандидатов выбирает Дрисса (Омар Си) — чернокожего парня с криминальным прошлым, который пришёл на собеседование лишь за формальным отказом, чтобы сохранить пособие. Поначалу их отношения непростые: Дрисс груб и бестактен, но именно его непосредственность и отсутствие жалости нужны Филиппу, чтобы снова почувствовать себя живым. Между героями завязывается крепкая дружба.'
+            }
+        ];
+
+        const stack = document.getElementById('movies-stack');
+        function renderMovies(genre = 'all') {
+            const list = MOVIES.filter(m => genre === 'all' || m.genre === genre);
+            stack.innerHTML = list.map(m => `
+                <article class="luna-panel movie-panel" id="${m.id}">
+                    <div class="luna-bar">
+                        <span>${m.title}</span>
+                        <span>${m.meta}</span>
+                    </div>
+                    <div class="classic-body movie-grid">
+                        <div class="frame-well">
+                            <img src="${m.img}" alt="${m.title}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-missing',textContent:'Нет файла: ${m.img}'}))">
+                        </div>
+                        <div class="movie-text">
+                            <h2>${m.title}</h2>
+                            <p>${m.body}</p>
+                            ${m.keywords ? `<div class="inset-box"><strong>Ключевые слова:</strong> ${m.keywords}</div>` : ''}
+                            <div class="card-actions">
+                                <a class="skeuo-btn accent" href="${m.url}" target="_blank" rel="noopener noreferrer">Посмотреть фильм здесь!</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+        renderMovies();
+
+        // Навигация по разделам
+        const viewBtns = document.querySelectorAll('[data-view]');
+        const views = document.querySelectorAll('.view-section');
+        const filterBar = document.getElementById('filter-bar');
+
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.view;
+                viewBtns.forEach(b => b.classList.toggle('active', b.dataset.view === target));
+                views.forEach(v => v.classList.toggle('active', v.id === 'view-' + target));
+                filterBar.style.display = target === 'catalog' ? 'flex' : 'none';
+            });
+        });
+
+        // Фильтры жанров
+        document.querySelectorAll('.classic-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.classic-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                renderMovies(chip.dataset.genre);
+            });
+        });
+
+        // Public club chat remains local to this browser. Private account auth is handled by auth.js.
+        let currentUser = null;
+        const getUser = () => currentUser;
+
+        // Чат (localStorage)
+        const CHAT_KEY = 'kino_200x_chat';
+        const seedChat = [{ author: 'moderator', time: '21:00', text: 'Добро пожаловать в тред. Выбирай фильм или делись впечатлениями.' }];
+        const getChat = () => { try { return JSON.parse(localStorage.getItem(CHAT_KEY)) || seedChat; } catch { return seedChat; } };
+        function syncChat() {
+            const feed = document.getElementById('chat-feed');
+            feed.innerHTML = getChat().map(m => `
+                <div class="inset-box"><strong>${m.author}</strong> <span class="muted">${m.time}</span><p>${m.text}</p></div>
+            `).join('');
+            feed.scrollTop = feed.scrollHeight;
+        }
+        syncChat();
+
+        document.getElementById('chat-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const input = document.getElementById('chat-text');
+            const text = input.value.trim();
+            if (!text) return;
+            const u = getUser();
+            const now = new Date();
+            const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            const next = [...getChat(), { author: u ? '@' + u.nick : 'Гость', time, text }].slice(-80);
+            localStorage.setItem(CHAT_KEY, JSON.stringify(next));
+            input.value = '';
+            syncChat();
+        });
+    </script>
+    <script src="js/auth.js" defer></script>
+    <footer class="classic-footer">
+            <span>KINO // ARCHIVE 200X</span>
+            <span>Luna · Windows Classic · Y2K · Skeuomorphism</span>
+        </footer>
+
+        <div id="secret-chat-modal" class="luna-panel" style="display:none; margin-top:14px;">
+            <div class="luna-bar">
+                <span>Приватный канал</span>
+                <button type="button" id="lock-chat-btn" class="skeuo-btn">Скрыть</button>
+            </div>
+            <div class="classic-body">
+                <div id="crypto-gate" class="chat-form" style="margin-bottom:12px;">
+                    <input class="inset-input" id="room-id" type="text" placeholder="ID комнаты (не в ссылке)" autocomplete="off">
+                    <input class="inset-input" id="room-key" type="password" placeholder="Ключ шифрования" autocomplete="off">
+                    <button type="button" id="unlock-btn" class="skeuo-btn accent">Войти</button>
+                </div>
+
+                <div id="secret-chat-feed" class="chat-feed"></div>
+
+                <div class="bevel-toolbar" style="margin:8px 0;">
+                    <button type="button" class="classic-chip sticker-btn" data-sticker=":xp:">[XP]</button>
+                    <button type="button" class="classic-chip sticker-btn" data-sticker=":vhs:">[VHS]</button>
+                    <button type="button" class="classic-chip sticker-btn" data-sticker=":bliss:">[★]</button>
+                    <label class="classic-chip" style="cursor:pointer;">
+                        Фото/Видео <input id="media-input" type="file" accept="image/*,video/*" hidden>
+                    </label>
+                    <button type="button" id="circle-toggle-btn" class="classic-chip">Кружочек</button>
+                </div>
+
+                <div id="circle-recorder" style="display:none; margin-bottom:10px;" class="inset-box">
+                    <video id="circle-preview" autoplay muted playsinline style="width:160px;height:160px;border-radius:50%;object-fit:cover;"></video>
+                    <div style="margin-top:8px;display:flex;gap:8px;">
+                        <button type="button" id="rec-start" class="skeuo-btn accent">Запись</button>
+                        <button type="button" id="rec-stop" class="skeuo-btn" disabled>Стоп и отправить</button>
+                    </div>
+                </div>
+
+                <form id="secure-chat-form" class="chat-form">
+                    <input class="inset-input" id="secure-msg" type="text" placeholder="Зашифрованное сообщение..." required>
+                    <button class="skeuo-btn accent" type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.code === 'KeyK') {
+                const modal = document.getElementById('secret-chat-modal');
+                if (modal) modal.style.display = modal.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+        const SUPABASE_URL = 'https://cyozpupipsebwiwhltht.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_PG0HsLtK_F9IsmD-r-bDMg_oMr1HrX1';
+        const BUCKET = 'chat-media';
+
+        const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const STICKERS = {
+            ':xp:': 'images/stickers/xp.png',
+            ':vhs:': 'images/stickers/vhs.png',
+            ':bliss:': 'images/stickers/bliss.png'
+        };
+
+        const enc = new TextEncoder();
+        const dec = new TextDecoder();
+
+        const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+        const fromB64 = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+        async function sha256Hex(str) {
+            const hash = await crypto.subtle.digest('SHA-256', enc.encode(str));
+            return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function deriveAesKey(passphrase, roomId) {
+            const baseKey = await crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+            return crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt: enc.encode('kino200x:' + roomId), iterations: 150000, hash: 'SHA-256' },
+                baseKey,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+        }
+
+        async function encryptBytes(key, bytes) {
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+            return { iv: toB64(iv), ct: toB64(ct) };
+        }
+
+        async function decryptBytes(key, ivB64, ctB64) {
+            return crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(ivB64) }, key, fromB64(ctB64));
+        }
+
+        async function encryptJson(key, obj) {
+            return encryptBytes(key, enc.encode(JSON.stringify(obj)));
+        }
+
+        async function decryptJson(key, ivB64, ctB64) {
+            const plain = await decryptBytes(key, ivB64, ctB64);
+            return JSON.parse(dec.decode(plain));
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        async function appendRow(row) {
+            const feed = document.getElementById('secret-chat-feed');
+            const box = document.createElement('div');
+            box.className = 'inset-box';
+            try {
+                const payload = await decryptJson(activeKey, row.iv, row.ct);
+                let bodyHtml = '';
+                if (payload.kind === 'circle' || (payload.kind === 'media' && payload.mime?.startsWith('video/'))) {
+                    const blob = await downloadAndDecryptMedia(payload.path, payload.miv, payload.mime);
+                    const url = URL.createObjectURL(blob);
+                    const cls = payload.kind === 'circle' ? 'style="width:150px;height:150px;border-radius:50%;object-fit:cover;"' : 'style="max-width:260px;border-radius:6px;"';
+                    bodyHtml = `<video src="${url}" controls playsinline ${cls}></video>`;
+                } else if (payload.kind === 'media') {
+                    const blob = await downloadAndDecryptMedia(payload.path, payload.miv, payload.mime);
+                    const url = URL.createObjectURL(blob);
+                    bodyHtml = `<img src="${url}" alt="вложение" style="max-width:260px;border-radius:6px;">`;
+                } else {
+                    bodyHtml = escapeHtml(payload.text || '').replace(/:(xp|vhs|bliss):/g, m =>
+                        STICKERS[m] ? `<img src="${STICKERS[m]}" alt="${m}" style="height:22px;vertical-align:middle;">` : m
+                    );
+                }
+                const time = new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                box.innerHTML = `<strong>${escapeHtml(payload.author || 'anon')}</strong> <span class="muted">${time}</span><p>${bodyHtml}</p>`;
+            } catch {
+                box.innerHTML = `<span class="muted">[неверный ключ или повреждённый пакет]</span>`;
+            }
+            feed.appendChild(box);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        async function uploadEncryptedMedia(fileOrBlob, mime, kind) {
+            const buf = new Uint8Array(await fileOrBlob.arrayBuffer());
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, activeKey, buf);
+            const path = `${activeRoomHash}/${crypto.randomUUID()}.bin`;
+            const { error } = await supabase.storage.from(BUCKET).upload(path, new Blob([ct]), { contentType: 'application/octet-stream' });
+            if (error) throw error;
+            const author = document.getElementById('session-badge')?.textContent || 'anon';
+            const packet = await encryptJson(activeKey, { kind, path, miv: toB64(iv), mime, author });
+            await supabase.from('secret_messages').insert({ room_hash: activeRoomHash, ...packet });
+        }
+
+        async function downloadAndDecryptMedia(path, mivB64, mime) {
+            const { data, error } = await supabase.storage.from(BUCKET).download(path);
+            if (error) throw error;
+            const ct = await data.arrayBuffer();
+            const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(mivB64) }, activeKey, ct);
+            return new Blob([plain], { type: mime || 'application/octet-stream' });
+        }
+
+        let activeKey = null, activeRoomHash = null, channel = null;
+        let mediaStream = null, recorder = null, chunks = [];
+
+        document.getElementById('unlock-btn').addEventListener('click', async () => {
+            const room = document.getElementById('room-id').value.trim();
+            const key = document.getElementById('room-key').value;
+            if (!room || !key) return;
+
+            activeRoomHash = await sha256Hex('room:' + room);
+            activeKey = await deriveAesKey(key, room);
+            document.getElementById('crypto-gate').style.display = 'none';
+            document.getElementById('secret-chat-feed').innerHTML = '';
+
+            const { data } = await supabase
+                .from('secret_messages')
+                .select('*')
+                .eq('room_hash', activeRoomHash)
+                .order('id', { ascending: true })
+                .limit(100);
+
+            for (const row of (data || [])) await appendRow(row);
+
+            if (channel) await supabase.removeChannel(channel);
+            channel = supabase
+                .channel('room-' + activeRoomHash)
+                .on('postgres_changes', {
+                    event: 'INSERT',
+                    schema: 'public',
+                    table: 'secret_messages',
+                    filter: `room_hash=eq.${activeRoomHash}`
+                }, payload => appendRow(payload.new))
+                .subscribe();
+        });
+
+        document.getElementById('lock-chat-btn').addEventListener('click', async () => {
+            activeKey = null;
+            activeRoomHash = null;
+            if (channel) { await supabase.removeChannel(channel); channel = null; }
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            document.getElementById('secret-chat-feed').innerHTML = '';
+            document.getElementById('crypto-gate').style.display = 'flex';
+            document.getElementById('secret-chat-modal').style.display = 'none';
+        });
+
+        document.querySelectorAll('.sticker-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById('secure-msg');
+                input.value = (input.value + ' ' + btn.dataset.sticker).trim();
+                input.focus();
+            });
+        });
+
+        document.getElementById('media-input').addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file || !activeKey) return;
+            await uploadEncryptedMedia(file, file.type || 'application/octet-stream', 'media');
+            e.target.value = '';
+        });
+
+        document.getElementById('circle-toggle-btn').addEventListener('click', async () => {
+            const box = document.getElementById('circle-recorder');
+            const open = box.style.display === 'none';
+            box.style.display = open ? 'block' : 'none';
+            if (open && !mediaStream) {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ video: { width: 360, height: 360 }, audio: true });
+                document.getElementById('circle-preview').srcObject = mediaStream;
+            }
+        });
+
+        document.getElementById('rec-start').addEventListener('click', () => {
+            chunks = [];
+            const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm';
+            recorder = new MediaRecorder(mediaStream, { mimeType: mime });
+            recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+            recorder.onstop = async () => {
+                const blob = new Blob(chunks, { type: mime });
+                if (activeKey) await uploadEncryptedMedia(blob, mime, 'circle');
+            };
+            recorder.start();
+            document.getElementById('rec-start').disabled = true;
+            document.getElementById('rec-stop').disabled = false;
+        });
+
+        document.getElementById('rec-stop').addEventListener('click', () => {
+            recorder?.stop();
+            document.getElementById('rec-start').disabled = false;
+            document.getElementById('rec-stop').disabled = true;
+        });
+
+        document.getElementById('secure-chat-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!activeKey) return;
+            const input = document.getElementById('secure-msg');
+            const text = input.value.trim();
+            if (!text) return;
+            const author = document.getElementById('session-badge')?.textContent || 'anon';
+            const packet = await encryptJson(activeKey, { kind: 'text', text, author });
+            await supabase.from('secret_messages').insert({ room_hash: activeRoomHash, ...packet });
+            input.value = '';
+        });
+    </script>
+    <script src="js/auth.js" defer></script>
+</body>
+</html>
+</body>
+</html>
