@@ -4,11 +4,11 @@
     --bevel-hi: #ffffff;
     --bevel-lo: #808080;
     --bevel-dark: #404040;
-    --luna-top: #ffcf70;
-    --luna-mid: #e68a2e;
-    --luna-bot: #8f4712;
-    --y2k-cyan: #ffbe55;
-    --y2k-cobalt: #4a230d;
+    --luna-top: #5ea8ff;
+    --luna-mid: #1d62d6;
+    --luna-bot: #0c357d;
+    --y2k-cyan: #7cc4ff;
+    --y2k-cobalt: #0c2654;
     --ink: #141720;
 }
 
@@ -477,168 +477,163 @@ body > .site-footer, .site-shell ~ .site-footer, .site-footer ~ .site-footer { d
 }
 
 
-/* === PS2 Amber Vintage Override (800x800 + Tahoma + Background Girl) === */
-html, body, button, input, select, textarea, .skeuo-btn, .chrome-header, .xp-window {
+/* === KINO // ARCHIVE 200X — PS2 Blue CRT Edition (по ТЗ) === */
+:root {
+    --luna-top: #4A90C4 !important;
+    --luna-mid: #1A568C !important;
+    --luna-bot: #003366 !important;
+    --y2k-cyan: #7CB3DC !important;
+    --y2k-cobalt: #003366 !important;
+    --xp-heading: #003399 !important;
+    --cream-bg: #ECE9D8 !important;
+}
+
+html, body, button, input, select, textarea, .skeuo-btn, .chrome-header, .xp-window, h1, h2, h3, p, a, span {
     font-family: "Tahoma", "MS Sans Serif", "Verdana", sans-serif !important;
+    -webkit-font-smoothing: subpixel-antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-.bg-girl-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: url("../images/bg-girl.jpg");
-    background-repeat: no-repeat;
-    background-position: right 6% bottom;
-    background-size: min(46vw, 540px) auto;
-    opacity: 0.28;
-    filter: sepia(0.65) contrast(1.15) brightness(0.88) saturate(1.4);
-    mix-blend-mode: screen;
-    mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 20%, rgba(0, 0, 0, 0.08) 100%);
-    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 20%, rgba(0, 0, 0, 0.08) 100%);
+html, body {
+    background: #0B1F3A !important;
+    font-size: 12px !important;
 }
 
+body {
+    background:
+        radial-gradient(circle at 20% 15%, rgba(74, 144, 196, 0.38), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(255, 224, 178, 0.14), transparent 55%),
+        linear-gradient(165deg, #003366 0%, #1F4E79 48%, #2E3440 100%) !important;
+}
+
+/* Bloom-свечение и лёгкие блики (lens flare) PS2 / начала 2000-х */
 .ps2-amber-glare {
     position: fixed;
-    inset: -14%;
+    inset: -12%;
     z-index: 0;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 40% 65% at 25% 55%, rgba(255, 208, 110, 0.28), transparent 72%),
-        radial-gradient(ellipse 32% 55% at 75% 32%, rgba(255, 122, 36, 0.24), transparent 72%),
-        repeating-linear-gradient(
-            90deg,
-            rgba(255, 185, 85, 0) 0px,
-            rgba(255, 185, 85, 0.07) 26px,
-            rgba(255, 115, 25, 0) 62px
-        );
+        radial-gradient(circle at 22% 24%, rgba(255, 240, 200, 0.16) 0%, rgba(74, 144, 196, 0.22) 22%, transparent 55%),
+        radial-gradient(ellipse 38% 55% at 78% 35%, rgba(74, 144, 196, 0.20), transparent 68%),
+        radial-gradient(circle at 68% 72%, rgba(255, 225, 175, 0.10), transparent 45%);
     filter: blur(18px);
-    animation: ps2AmberSweep 10s ease-in-out infinite alternate;
+    animation: ps2CrtBloom 11s ease-in-out infinite alternate;
 }
 
-@keyframes ps2AmberSweep {
-    0% { transform: translate3d(-2%, 1%, 0) scale(1); opacity: 0.72; }
-    100% { transform: translate3d(3%, -2%, 0) scale(1.06); opacity: 1; }
+@keyframes ps2CrtBloom {
+    0% { transform: translate3d(-1.5%, 1%, 0) scale(1); opacity: 0.78; }
+    100% { transform: translate3d(2%, -1.5%, 0) scale(1.04); opacity: 1; }
 }
 
-body {
-    background:
-        radial-gradient(circle at 18% 15%, rgba(255, 198, 92, 0.42), transparent 52%),
-        radial-gradient(circle at 82% 78%, rgba(232, 102, 28, 0.34), transparent 58%),
-        linear-gradient(160deg, #24140b 0%, #3d2111 55%, #1a0e08 100%) !important;
+/* Девочка строго по бокам: opacity 0.20, blur 6px, жёлто-синее тонирование */
+.bg-girl-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background: none !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    opacity: 1 !important;
 }
 
-.chrome-header {
-    background: linear-gradient(180deg, #ffcf70 0%, #e68a2e 52%, #8f4712 100%) !important;
-}
-
-.xp-window-title, .panel-header, .section-bar {
-    background: linear-gradient(180deg, #f29d38 0%, #b85614 100%) !important;
-}
-
-.skeuo-btn.active, .btn-primary, .watch-btn {
-    background: linear-gradient(180deg, #ff9d3b 0%, #d95b16 100%) !important;
-}
-
-@media (max-width: 860px), (max-height: 840px) {
-    .ps2-amber-glare {
-        filter: blur(10px) contrast(1.28);
-        background:
-            radial-gradient(circle at 50% 24%, rgba(255, 224, 138, 0.52), transparent 58%),
-            radial-gradient(ellipse 68% 48% at 50% 84%, rgba(255, 112, 26, 0.40), transparent 72%),
-            linear-gradient(180deg, rgba(255, 185, 85, 0.16), rgba(65, 22, 6, 0.28));
-    }
-    .bg-girl-backdrop {
-        opacity: 0.25;
-        background-position: center bottom;
-        background-size: 88vw auto;
-    }
-}
-
-/* =========================================================
-   WINDOWS XP CLEAR TYPE + WARM AMBER / LO-FI 800x800 OVERLAY
-   (синие рамки и линии не трогаем)
-   ========================================================= */
-body {
-    font-family: "Tahoma", "Segoe UI", Arial, sans-serif !important;
-    font-size: 12px !important;
-    color: #241f1a; /* Faded blacks */
-    -webkit-font-smoothing: subpixel-antialiased;
-    -moz-osx-font-smoothing: auto;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-}
-
-/* Заголовки окон, карточек и крупные надписи */
-h1, h2, h3, .window-title, .xp-window-title, .panel-header, .section-bar, .card-header {
-    font-family: "Tahoma", "Segoe UI", sans-serif !important;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 0.2px;
-    text-shadow: 0 0 6px rgba(255, 198, 120, 0.35);
-}
-
-/* Кнопки, фильтры и мелкие подписи (статус-бар) */
-button, .btn, .skeuo-btn, .filter-btn, .status-bar, .meta {
-    font-family: "Tahoma", "Segoe UI", sans-serif !important;
-    font-size: 11px;
-    font-weight: normal;
-}
-
-/* Оверлей 1: Warm amber tint + screen glow + lens flare */
-body::before {
+.bg-girl-backdrop::before,
+.bg-girl-backdrop::after {
     content: "";
     position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9998;
-    background:
-        radial-gradient(circle at 82% 14%, rgba(255, 224, 150, 0.22) 0%, rgba(255, 180, 80, 0.08) 18%, transparent 45%),
-        radial-gradient(ellipse at 50% 0%, rgba(255, 210, 140, 0.12) 0%, transparent 60%),
-        linear-gradient(180deg, rgba(255, 186, 102, 0.08), rgba(74, 48, 22, 0.14));
+    top: 0;
+    bottom: 0;
+    width: max(0px, calc((100vw - 1040px) / 2));
+    max-width: 320px;
+    background-image: url("../images/bg-girl.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.20;
+    filter: blur(6px) sepia(0.35) hue-rotate(175deg) saturate(0.85) brightness(0.95);
     mix-blend-mode: screen;
-}
-
-/* Оверлей 2: Dithering / шумовая текстура (начало 2000-х) */
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
     pointer-events: none;
-    z-index: 9999;
-    background-image:
-        radial-gradient(rgba(255, 240, 210, 0.06) 1px, transparent 0),
-        radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0);
-    background-size: 3px 3px;
-    background-position: 0 0, 1.5px 1.5px;
-    opacity: 0.55;
 }
 
-/* Lo-fi 800px контейнер + sepia digital + low saturation warm + faded blacks */
-.page-wrapper, main, .container, .portal-shell {
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    filter: sepia(0.18) saturate(0.84) contrast(0.94) brightness(1.02);
+.bg-girl-backdrop::before {
+    left: 0;
+    mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
 }
 
-/* Синие линии оставляем нетронутыми, добавляем лёгкий bloom и halation */
-.card, .panel, .movie-card, .xp-window {
-    box-shadow:
-        0 0 12px rgba(255, 195, 110, 0.16),
-        inset 0 0 18px rgba(255, 220, 165, 0.10);
+.bg-girl-backdrop::after {
+    right: 0;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
 }
 
-/* Постеры и иконки: пикселизация и эффект сжатия начала 2000-х */
-.movie-card img, .poster img, .icon, img {
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    filter: contrast(0.95) saturate(0.86) sepia(0.16) blur(0.3px);
+/* Шапка и заголовки карточек: #003366 -> #4A90C4 с мягким bloom-ореолом */
+.chrome-header {
+    background: linear-gradient(180deg, #4A90C4 0%, #1F5B94 52%, #003366 100%) !important;
+    border: 1px solid #002244 !important;
+    box-shadow: 0 0 18px rgba(74, 144, 196, 0.35), 0 6px 18px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 248, 225, 0.45) !important;
 }
 
-/* Bloom effect при наведении и на активных кнопках */
-button:hover, .btn:hover, .btn-primary, .watch-btn, .skeuo-btn.active {
-    box-shadow:
-        0 0 10px rgba(255, 200, 120, 0.45),
-        0 0 18px rgba(255, 160, 60, 0.25);
+.luna-bar,
+.xp-window-title,
+.panel-header,
+.section-bar {
+    background: linear-gradient(180deg, #4A90C4 0%, #236199 28%, #003366 95%) !important;
+    border-color: #002244 !important;
+    color: #FFFDF7 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 15, 35, 0.75) !important;
+}
+
+.luna-panel {
+    border: 2px solid #003366 !important;
+    background: var(--cream-bg) !important;
+    box-shadow: 0 0 14px rgba(74, 144, 196, 0.22), 0 8px 20px rgba(0, 0, 0, 0.38) !important;
+}
+
+.classic-body {
+    background: linear-gradient(180deg, #F3EFE2 0%, #ECE9D8 100%) !important;
+    font-size: 12px !important;
+}
+
+/* Шрифты Windows XP */
+h1, .hero-copy h1, .movie-text h2 {
+    font-family: "Tahoma", sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    color: #003399 !important;
+}
+
+.movie-text p, .hero-copy p {
+    font-family: "Tahoma", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.52 !important;
+    color: #1F242D !important;
+}
+
+.skeuo-btn, .classic-chip, .classic-link {
+    font-family: "Tahoma", sans-serif !important;
+    font-size: 11px !important;
+}
+
+.skeuo-btn.active,
+.btn-primary,
+.watch-btn {
+    background: linear-gradient(180deg, #4A90C4 0%, #1B5A94 55%, #003366 100%) !important;
+    border-color: #002244 !important;
+    color: #FFFDF7 !important;
+    box-shadow: 0 0 10px rgba(74, 144, 196, 0.45), inset 0 1px 0 rgba(255, 250, 235, 0.5) !important;
+}
+
+@media (max-width: 1120px) {
+    .bg-girl-backdrop::before,
+    .bg-girl-backdrop::after {
+        display: none;
+    }
 }
