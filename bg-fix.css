@@ -1,0 +1,74 @@
+#digital-portrait-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    display: block !important;
+}
+
+.mobile-edge-strip {
+    display: none;
+}
+
+.site-shell,
+.private-shell {
+    position: relative !important;
+    z-index: 1 !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: transparent !important;
+}
+
+footer,
+.site-footer {
+    margin-top: auto !important;
+    width: 100% !important;
+}
+
+main,
+.content-area,
+.catalog-grid,
+.account-grid {
+    background: transparent !important;
+}
+
+/* На телефонах: аккуратные боковые полосы по краям экрана (сохраняют фишку без тормозов) */
+@media (max-width: 768px) {
+    .site-shell {
+        padding-left: 26px !important;
+        padding-right: 26px !important;
+    }
+
+    .mobile-edge-strip {
+        display: block;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: 22px;
+        z-index: 2;
+        pointer-events: none;
+        background-image:
+            repeating-linear-gradient(
+                180deg,
+                rgba(56, 189, 248, 0.35) 0px,
+                rgba(56, 189, 248, 0.35) 2px,
+                transparent 2px,
+                transparent 12px
+            ),
+            linear-gradient(180deg, rgba(14, 116, 144, 0.55), rgba(15, 23, 42, 0.85));
+        box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.25);
+    }
+
+    .mobile-edge-left {
+        left: 0;
+        border-right: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .mobile-edge-right {
+        right: 0;
+        border-left: 1px solid rgba(125, 211, 252, 0.35);
+    }
+}
