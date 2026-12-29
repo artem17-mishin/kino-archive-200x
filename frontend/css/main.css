@@ -281,3 +281,15 @@ body {
     .movie-grid, .club-grid { grid-template-columns: 1fr; }
     .toolbar-spacer { display: none; }
 }
+/* DIGITAL PORTRAIT BACKGROUND — canvas behind the site, visible in both side gutters. */
+#digital-portrait-bg {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+.y2k-grid-bg { z-index: 1; }
+.site-shell { z-index: 2; }
