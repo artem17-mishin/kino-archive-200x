@@ -16,7 +16,7 @@
         (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
         (navigator.deviceMemory && navigator.deviceMemory <= 4);
 
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     const scriptSrc = document.currentScript ? document.currentScript.src : "";
     const imgSrc = scriptSrc
         ? new URL("../images/favicon.jpg", scriptSrc).href
@@ -24,17 +24,17 @@
 
     const girl = new Image();
 
-    const ramp = [" ", ".", ":", "-", "=", "+", "o", "0"];
-    const stepX = lowEndDevice ? 22 : 14;
-    const stepY = lowEndDevice ? 26 : 18;
+    const ramp = [" ", ".", ":", "-", "=", "+", "*", "#", "@"];
+    const stepX = lowEndDevice ? 16 : 11;
+    const stepY = lowEndDevice ? 20 : 14;
     const fontSize = lowEndDevice ? 12 : 11;
 
-    const scatterR = lowEndDevice ? 0 : 75;
-    const scatterF = 0.45;
+    const scatterR = lowEndDevice ? 0 : 85;
+    const scatterF = 0.55;
     const springK  = 0.05;
     const damp     = 0.88;
-    const flowSpeed = 160.0;
-    const flowAmp   = 0.35;
+    const flowSpeed = 140.0;
+    const flowAmp   = 0.45;
 
     let width = 0, height = 0;
     let cells = [];
@@ -45,19 +45,19 @@
     const frameInterval = lowEndDevice ? 1000 / 12 : 1000 / 24;
 
     const staticCanvas = document.createElement("canvas");
-    const staticCtx = staticCanvas.getContext("2d", { alpha: false });
+    const staticCtx = staticCanvas.getContext("2d", { alpha: true });
 
     function drawSoftFallback() {
-        staticCtx.fillStyle = "#0b101b";
-        staticCtx.fillRect(0, 0, width, height);
+        staticCtx.clearRect(0, 0, width, height);
         const g = staticCtx.createRadialGradient(
             width * 0.5, height * 0.3, 30,
             width * 0.5, height * 0.5, Math.max(width, height) * 0.7
         );
-        g.addColorStop(0, "rgba(59, 130, 246, 0.16)");
-        g.addColorStop(1, "rgba(10, 15, 26, 0.95)");
+        g.addColorStop(0, "rgba(59, 130, 246, 0.14)");
+        g.addColorStop(1, "rgba(6, 12, 24, 0.88)");
         staticCtx.fillStyle = g;
         staticCtx.fillRect(0, 0, width, height);
+        ctx.clearRect(0, 0, width, height);
         ctx.drawImage(staticCanvas, 0, 0);
     }
 
@@ -92,7 +92,21 @@
         const data = sctx.getImageData(0, 0, cols, rows).data;
         cells = [];
 
-        staticCtx.fillStyle = "#0b101b";
+        staticCtx.clearRect(0, 0, width, height);
+        // Мягкая фото-подложка портрета по бокам
+        staticCtx.save();
+        staticCtx.globalAlpha = 0.24;
+        staticCtx.drawImage(girl, sx, sy, sw, sh, 0, 0, width, height);
+        staticCtx.restore();
+
+        // Тёмный градиент по центру, чтобы карточкам фильмов ничего не мешало
+        const centerGrad = staticCtx.createLinearGradient(0, 0, width, 0);
+        centerGrad.addColorStop(0, "rgba(6, 12, 24, 0.35)");
+        centerGrad.addColorStop(0.22, "rgba(6, 12, 24, 0.65)");
+        centerGrad.addColorStop(0.5, "rgba(6, 12, 24, 0.86)");
+        centerGrad.addColorStop(0.78, "rgba(6, 12, 24, 0.65)");
+        centerGrad.addColorStop(1, "rgba(6, 12, 24, 0.35)");
+        staticCtx.fillStyle = centerGrad;
         staticCtx.fillRect(0, 0, width, height);
 
         for (let cy = 0; cy < rows; cy++) {
@@ -101,24 +115,24 @@
                 const r0 = data[i], g0 = data[i + 1], b0 = data[i + 2];
                 const bri = r0 * 0.299 + g0 * 0.587 + b0 * 0.114;
 
-                const r = Math.round(65 + (r0 / 255) * 95);
-                const g = Math.round(85 + (g0 / 255) * 105);
-                const b = Math.round(115 + (b0 / 255) * 115);
-
                 const x = cx * stepX + stepX / 2;
                 const y = cy * stepY + stepY / 2;
+
+                const distFromCenter = Math.abs(x - width / 2) / (width / 2);
+                const gutterBoost = distFromCenter > 0.45 ? 1.0 : 0.38;
+
+                const r = Math.min(255, Math.round(95 + (r0 / 255) * 145));
+                const g = Math.min(255, Math.round(125 + (g0 / 255) * 130));
+                const b = Math.min(255, Math.round(165 + (b0 / 255) * 90));
 
                 const baseIdx = Math.max(0, Math.min(
                     ramp.length - 1,
                     Math.round((1 - bri / 255) * (ramp.length - 1))
                 ));
 
-                staticCtx.fillStyle = `rgba(${r},${g},${b},0.08)`;
-                staticCtx.fillRect(x - stepX / 2, y - stepY / 2, stepX, stepY);
-
                 cells.push({
                     cx, cy, x, y,
-                    color: `rgb(${r},${g},${b})`,
+                    color: `rgba(${r},${g},${b},${(0.45 * gutterBoost).toFixed(2)})`,
                     baseIdx,
                     ox: 0, oy: 0, vx: 0, vy: 0
                 });
@@ -129,12 +143,10 @@
     function resize() {
         width = window.innerWidth;
         height = window.innerHeight;
-        const dpr = 1;
         canvas.width = width;
         canvas.height = height;
         canvas.style.width = width + "px";
         canvas.style.height = height + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         staticCanvas.width = width;
         staticCanvas.height = height;
         buildGrid();
@@ -150,6 +162,7 @@
         lastTime = now;
         frame++;
 
+        ctx.clearRect(0, 0, width, height);
         ctx.drawImage(staticCanvas, 0, 0);
         const phase0 = frame / flowSpeed;
         ctx.font = `${fontSize}px Consolas, monospace`;

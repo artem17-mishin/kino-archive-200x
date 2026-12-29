@@ -294,8 +294,7 @@ body {
 .y2k-grid-bg { z-index: 1; }
 .site-shell { z-index: 2; }
 
-
-/* Clean background canvas + soft contrast */
+/* Clean background canvas + portrait visibility in side gutters */
 #digital-portrait-bg {
     position: fixed;
     inset: 0;
@@ -304,17 +303,12 @@ body {
     z-index: 0;
     pointer-events: none;
     display: block;
-    opacity: 0.45;
+    opacity: 0.85;
 }
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: radial-gradient(circle at 50% 25%, rgba(16, 30, 56, 0.25), rgba(6, 10, 18, 0.72));
+    content: none;
 }
-.y2k-grid-bg { z-index: 1; opacity: 0.25; }
+.y2k-grid-bg { z-index: 1; opacity: 0.18; }
 .site-shell, .private-shell { position: relative; z-index: 2; }
 body > .site-footer, .site-shell ~ .site-footer, .site-footer ~ .site-footer { display: none; }
 @media (max-width: 768px) {
