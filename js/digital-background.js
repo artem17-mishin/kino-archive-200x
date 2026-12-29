@@ -1,106 +1,79 @@
-/* ============================================
-   KINO ARCHIVE 200X
-   DIGITAL GIRL PORTRAIT (Processing -> Canvas)
-   Сразу отображается в виде цифр/символов по бокам.
-   При наведении мыши символы разлетаются и возвращаются.
-   Без анимации проявления по двойному клику и без подложки-фото.
-   ============================================ */
-
 (() => {
     "use strict";
 
     const canvas = document.getElementById("digital-portrait-bg");
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d", { alpha: false });
-
-    const girl = new Image();
-    girl.crossOrigin = "anonymous";
-    girl.src = new URL("../images/favicon.jpg", document.currentScript.src).href;
-
-    // Символы из скетча Processing (только цифры и буквы без фото-подложки)
-    const ramp = ['E', 'R', 'V', 'S', 'I', 'N', 'G', '0', '1', '2', '3'];
-
-    // Настройки сетки (адаптация stepX=6, stepY=9 под браузер)
-    const stepX = 7;
-    const stepY = 10;
-    const fontSize = 10;
-
-    // Настройки физики разлёта (из Processing)
-    const scatterR = 85;    // радиус разлёта от курсора
-    const scatterF = 1.15;  // сила отталкивания
-    const springK  = 0.025; // пружина возврата
-    const damp     = 0.86;  // затухание
-
-    // Настройки потока/мерцания
-    const flowSpeed = 18.0;
-    const flowAmp   = 1.2;
-
-    // Настройки цвета (адаптация punch)
-    const contrast   = 1.3;
-    const satK       = 1.45;
-    const briK       = 1.2;
-    const shadowLift = 65;
-
-    let width = 0;
-    let height = 0;
-    let sides = [];
-    let animationFrame = 0;
-    let frame = 0;
-
-    let mouseX = -1000;
-    let mouseY = -1000;
-
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function getSiteArea() {
-        const shell = document.querySelector(".site-shell") || document.querySelector(".private-shell");
-        if (shell) {
-            const rect = shell.getBoundingClientRect();
-            if (rect.width > 100 && rect.width < window.innerWidth - 40) {
-                return { left: rect.left, right: rect.right };
-            }
-        }
-        const centerWidth = Math.min(window.innerWidth * 0.68, 1080);
-        return {
-            left: (window.innerWidth - centerWidth) / 2,
-            right: (window.innerWidth + centerWidth) / 2
-        };
+    // На телефонах полностью отключаем тяжёлый canvas — боковые полосы рисует CSS (0% нагрузки на CPU)
+    if (isMobile) {
+        canvas.style.display = "none";
+        return;
     }
 
-    function punchColor(r, g, b) {
-        // Контраст
-        let rr = Math.max(0, Math.min(255, (r - 128) * contrast + 128));
-        let gg = Math.max(0, Math.min(255, (g - 128) * contrast + 128));
-        let bb = Math.max(0, Math.min(255, (b - 128) * contrast + 128));
+    const lowEndDevice =
+        reducedMotion ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+        (navigator.deviceMemory && navigator.deviceMemory <= 4);
 
-        // Перевод в HSL-подобное усиление насыщенности и яркости
-        const max = Math.max(rr, gg, bb);
-        const min = Math.min(rr, gg, bb);
-        const avg = (rr + gg + bb) / 3;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const scriptSrc = document.currentScript ? document.currentScript.src : "";
+    const imgSrc = scriptSrc
+        ? new URL("../images/favicon.jpg", scriptSrc).href
+        : "images/favicon.jpg";
 
-        rr = avg + (rr - avg) * satK;
-        gg = avg + (gg - avg) * satK;
-        bb = avg + (bb - avg) * satK;
+    const girl = new Image();
 
-        rr = Math.max(0, Math.min(255, rr * briK));
-        gg = Math.max(0, Math.min(255, gg * briK));
-        bb = Math.max(0, Math.min(255, bb * briK));
+    // Спокойная палитра символов без резкого мельтешения
+    const ramp = [" ", ".", ":", "-", "=", "+", "o", "0"];
+    const stepX = lowEndDevice ? 22 : 14;
+    const stepY = lowEndDevice ? 26 : 18;
+    const fontSize = lowEndDevice ? 12 : 11;
 
-        // shadowLift (не даём теням уйти в полный чёрный)
-        rr = Math.round(shadowLift + (rr / 255) * (255 - shadowLift));
-        gg = Math.round(shadowLift + (gg / 255) * (255 - shadowLift));
-        bb = Math.round(shadowLift + (bb / 255) * (255 - shadowLift));
+    const scatterR = lowEndDevice ? 0 : 75;
+    const scatterF = 0.45;
+    const springK  = 0.05;
+    const damp     = 0.88;
+    const flowSpeed = 160.0;
+    const flowAmp   = 0.35;
 
-        return { r: rr, g: gg, b: bb };
+    let width = 0, height = 0;
+    let cells = [];
+    let animationFrame = 0;
+    let frame = 0;
+    let mouseX = -1000, mouseY = -1000;
+    let lastTime = 0;
+    const frameInterval = lowEndDevice ? 1000 / 12 : 1000 / 24;
+
+    const staticCanvas = document.createElement("canvas");
+    const staticCtx = staticCanvas.getContext("2d", { alpha: false });
+
+    function drawSoftFallback() {
+        staticCtx.fillStyle = "#0b101b";
+        staticCtx.fillRect(0, 0, width, height);
+        const g = staticCtx.createRadialGradient(
+            width * 0.5, height * 0.3, 30,
+            width * 0.5, height * 0.5, Math.max(width, height) * 0.7
+        );
+        g.addColorStop(0, "rgba(59, 130, 246, 0.16)");
+        g.addColorStop(1, "rgba(10, 15, 26, 0.95)");
+        staticCtx.fillStyle = g;
+        staticCtx.fillRect(0, 0, width, height);
+        ctx.drawImage(staticCanvas, 0, 0);
     }
 
-    function buildSide(sideX, sideWidth, sideHeight) {
+    function buildGrid() {
         const srcW = girl.naturalWidth;
         const srcH = girl.naturalHeight;
-        const targetRatio = sideWidth / sideHeight;
-        const srcRatio = srcW / srcH;
+        if (!srcW || !srcH) {
+            drawSoftFallback();
+            return;
+        }
 
+        const targetRatio = width / height;
+        const srcRatio = srcW / srcH;
         let sx = 0, sy = 0, sw = srcW, sh = srcH;
         if (srcRatio > targetRatio) {
             sw = srcH * targetRatio;
@@ -110,8 +83,8 @@
             sy = (srcH - sh) / 2;
         }
 
-        const cols = Math.ceil(sideWidth / stepX);
-        const rows = Math.ceil(sideHeight / stepY);
+        const cols = Math.ceil(width / stepX);
+        const rows = Math.ceil(height / stepY);
 
         const sample = document.createElement("canvas");
         sample.width = cols;
@@ -120,146 +93,143 @@
         sctx.drawImage(girl, sx, sy, sw, sh, 0, 0, cols, rows);
 
         const data = sctx.getImageData(0, 0, cols, rows).data;
-        const cells = [];
+        cells = [];
+
+        staticCtx.fillStyle = "#0b101b";
+        staticCtx.fillRect(0, 0, width, height);
 
         for (let cy = 0; cy < rows; cy++) {
             for (let cx = 0; cx < cols; cx++) {
                 const i = (cy * cols + cx) * 4;
-                const r0 = data[i];
-                const g0 = data[i + 1];
-                const b0 = data[i + 2];
+                const r0 = data[i], g0 = data[i + 1], b0 = data[i + 2];
+                const bri = r0 * 0.299 + g0 * 0.587 + b0 * 0.114;
 
-                const bri = (r0 * 0.299 + g0 * 0.587 + b0 * 0.114);
-                const c = punchColor(r0, g0, b0);
+                // Мягкие приглушённые оттенки (не бьют по глазам)
+                const r = Math.round(65 + (r0 / 255) * 95);
+                const g = Math.round(85 + (g0 / 255) * 105);
+                const b = Math.round(115 + (b0 / 255) * 115);
 
-                // Осветляем сам символ (как charBright в Processing)
-                const tr = Math.round(c.r + (255 - c.r) * 0.35);
-                const tg = Math.round(c.g + (255 - c.g) * 0.35);
-                const tb = Math.round(c.b + (255 - c.b) * 0.35);
+                const x = cx * stepX + stepX / 2;
+                const y = cy * stepY + stepY / 2;
 
-                const baseIdx = Math.max(
-                    0,
-                    Math.min(
-                        ramp.length - 1,
-                        Math.round((1 - bri / 255) * (ramp.length - 1))
-                    )
-                );
+                const baseIdx = Math.max(0, Math.min(
+                    ramp.length - 1,
+                    Math.round((1 - bri / 255) * (ramp.length - 1))
+                ));
+
+                staticCtx.fillStyle = `rgba(${r},${g},${b},0.08)`;
+                staticCtx.fillRect(x - stepX / 2, y - stepY / 2, stepX, stepY);
 
                 cells.push({
-                    cx, cy,
-                    x: sideX + cx * stepX + stepX / 2,
-                    y: cy * stepY + stepY / 2,
-                    color: `rgb(${tr},${tg},${tb})`,
-                    bg: `rgba(${c.r},${c.g},${c.b},0.16)`,
+                    cx, cy, x, y,
+                    color: `rgb(${r},${g},${b})`,
                     baseIdx,
-                    ox: 0, oy: 0,
-                    vx: 0, vy: 0
+                    ox: 0, oy: 0, vx: 0, vy: 0
                 });
             }
         }
-
-        return { x: sideX, width: sideWidth, cells };
     }
 
     function resize() {
         width = window.innerWidth;
         height = window.innerHeight;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
+        const dpr = 1;
+        canvas.width = width;
+        canvas.height = height;
         canvas.style.width = width + "px";
         canvas.style.height = height + "px";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const site = getSiteArea();
-        const leftW = Math.floor(site.left);
-        const rightStart = Math.ceil(site.right);
-        const rightW = width - rightStart;
+        staticCanvas.width = width;
+        staticCanvas.height = height;
 
-        sides = [];
-        if (leftW > 20) sides.push(buildSide(0, leftW, height));
-        if (rightW > 20) sides.push(buildSide(rightStart, rightW, height));
+        buildGrid();
     }
 
-    function animate() {
+    function animate(now) {
+        if (document.hidden) {
+            animationFrame = requestAnimationFrame(animate);
+            return;
+        }
         animationFrame = requestAnimationFrame(animate);
+        if (now - lastTime < frameInterval) return;
+        lastTime = now;
         frame++;
 
-        ctx.fillStyle = "#050609";
-        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(staticCanvas, 0, 0);
 
         const phase0 = frame / flowSpeed;
-
-        ctx.font = `bold ${fontSize}px monospace`;
+        ctx.font = `${fontSize}px Consolas, monospace`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        for (const side of sides) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.rect(side.x, 0, side.width, height);
-            ctx.clip();
+        for (let i = 0; i < cells.length; i++) {
+            const p = cells[i];
 
-            for (const p of side.cells) {
-                const px = p.x + p.ox;
-                const py = p.y + p.oy;
+            if (!reducedMotion && scatterR > 0) {
+                const dx = (p.x + p.ox) - mouseX;
+                const dy = (p.y + p.oy) - mouseY;
+                const dSq = dx * dx + dy * dy;
 
-                if (!reducedMotion) {
-                    const dx = px - mouseX;
-                    const dy = py - mouseY;
-                    const d = Math.hypot(dx, dy);
+                let fx = 0, fy = 0;
+                if (dSq < scatterR * scatterR && dSq > 0.01) {
+                    const d = Math.sqrt(dSq);
+                    const f = (1 - d / scatterR) * scatterF;
+                    fx = (dx / d) * f;
+                    fy = (dy / d) * f;
+                }
 
-                    let fx = 0, fy = 0;
-                    if (d < scatterR && d > 0.001) {
-                        const f = (1 - d / scatterR) * scatterF;
-                        fx = (dx / d) * f;
-                        fy = (dy / d) * f;
-                    }
-
+                if (fx !== 0 || fy !== 0 || Math.abs(p.ox) > 0.05 || Math.abs(p.oy) > 0.05) {
                     p.vx = (p.vx + fx - p.ox * springK) * damp;
                     p.vy = (p.vy + fy - p.oy * springK) * damp;
                     p.ox += p.vx;
                     p.oy += p.vy;
+                } else {
+                    p.ox = 0; p.oy = 0; p.vx = 0; p.vy = 0;
                 }
-
-                const shift = reducedMotion ? 0 : Math.round(Math.sin(phase0 + p.cy * 0.3 + p.cx * 0.05) * flowAmp);
-                const idx = Math.max(0, Math.min(ramp.length - 1, p.baseIdx + shift));
-                const ch = ramp[idx];
-
-                const drawX = p.x + p.ox;
-                const drawY = p.y + p.oy;
-
-                // Лёгкая цветная ячейка для читаемости силуэта
-                ctx.fillStyle = p.bg;
-                ctx.fillRect(drawX - stepX / 2, drawY - stepY / 2, stepX, stepY);
-
-                // Сам символ/цифра
-                ctx.fillStyle = p.color;
-                ctx.fillText(ch, drawX, drawY);
             }
 
-            ctx.restore();
+            const wave = reducedMotion ? 0 : Math.sin(phase0 + p.cy * 0.1 + p.cx * 0.03) * flowAmp;
+            const idx = Math.max(0, Math.min(ramp.length - 1, p.baseIdx + Math.round(wave)));
+            const ch = ramp[idx];
+
+            if (ch !== " ") {
+                ctx.fillStyle = p.color;
+                ctx.fillText(ch, p.x + p.ox, p.y + p.oy);
+            }
         }
     }
 
-    girl.onload = () => {
+    function start() {
         resize();
         cancelAnimationFrame(animationFrame);
-        animate();
-    };
+        animationFrame = requestAnimationFrame(animate);
+    }
 
+    girl.onload = start;
     girl.onerror = () => {
-        console.error("Digital background: failed to load image", girl.src);
+        resize();
+        drawSoftFallback();
     };
+    girl.src = imgSrc;
 
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    }, { passive: true });
-    window.addEventListener("pointerleave", () => {
-        mouseX = -1000;
-        mouseY = -1000;
+    if (girl.complete && girl.naturalWidth) start();
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 200);
     });
+
+    if (!lowEndDevice) {
+        window.addEventListener("pointermove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        }, { passive: true });
+        window.addEventListener("pointerleave", () => {
+            mouseX = -1000;
+            mouseY = -1000;
+        });
+    }
 })();

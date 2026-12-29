@@ -293,3 +293,61 @@ body {
 }
 .y2k-grid-bg { z-index: 1; }
 .site-shell { z-index: 2; }
+
+/* ===== KINO-ARCHIVE SOFT BG & MOBILE EDGE FIX ===== */
+#digital-portrait-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    display: block !important;
+    opacity: 0.42 !important;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 25%, rgba(20, 34, 62, 0.35), rgba(8, 12, 20, 0.78));
+}
+
+.site-shell,
+.private-shell {
+    position: relative !important;
+    z-index: 1 !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: transparent !important;
+}
+
+.site-shell > .site-footer {
+    margin-top: auto !important;
+}
+
+body > .site-footer,
+.site-shell ~ .site-footer,
+.site-footer ~ .site-footer {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    #digital-portrait-bg {
+        display: none !important;
+    }
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+            repeating-linear-gradient(180deg, rgba(125,211,252,0.22) 0px, rgba(125,211,252,0.22) 2px, transparent 2px, transparent 14px) left / 14px 100% no-repeat,
+            repeating-linear-gradient(180deg, rgba(125,211,252,0.22) 0px, rgba(125,211,252,0.22) 2px, transparent 2px, transparent 14px) right / 14px 100% no-repeat,
+            #0b101b;
+    }
+}
