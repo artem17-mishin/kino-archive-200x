@@ -1,0 +1,447 @@
+:root {
+    --classic-gray: #d4d0c8;
+    --classic-light: #ece9d8;
+    --bevel-hi: #ffffff;
+    --bevel-lo: #808080;
+    --bevel-dark: #404040;
+    --luna-top: #5ea8ff;
+    --luna-mid: #1d62d6;
+    --luna-bot: #0c357d;
+    --y2k-cyan: #7cc4ff;
+    --y2k-cobalt: #0c2654;
+    --ink: #141720;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Tahoma", "MS Sans Serif", "Verdana", sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(103, 243, 255, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(120, 155, 255, 0.32), transparent 42%),
+        linear-gradient(180deg, #1b3668 0%, #2d4c84 48%, #162238 100%);
+    position: relative;
+}
+
+/* Y2K сетка на фоне */
+.y2k-grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    z-index: 0;
+}
+
+.site-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 14px 40px;
+}
+
+/* Y2K хромированная шапка */
+.chrome-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #f7f9ff 0%, #cfd8ec 48%, #8ea2c9 52%, #dce5f5 100%);
+    border: 1px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 #ffffff;
+}
+
+.brand-block { display: flex; align-items: center; gap: 11px; }
+
+.gloss-orb {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(180deg, #8be9ff 0%, #0d6efd 55%, #07328a 100%);
+    border: 1px solid #dffbff;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.8), 0 3px 8px rgba(0,0,0,0.35);
+}
+
+.brand-title { font-weight: 700; font-size: 16px; letter-spacing: 0.4px; color: #0e1e40; }
+.brand-sub { font-size: 11px; color: #31456b; }
+
+.tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Скевоморфные кнопки с фаской и глянцем */
+.skeuo-btn {
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #162238;
+    background: linear-gradient(180deg, #ffffff 0%, #e5e8ef 50%, #c4ccd9 52%, #eef2f8 100%);
+    border: 1px solid #596985;
+    box-shadow: inset 0 1px 0 #ffffff, 0 2px 4px rgba(0,0,0,0.22);
+}
+.skeuo-btn:active { transform: translateY(1px); }
+.skeuo-btn.active {
+    background: linear-gradient(180deg, #4da3ff 0%, #1660df 55%, #0d42a6 100%);
+    color: #ffffff;
+    border-color: #0b2e73;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.7), 0 0 12px rgba(103, 243, 255, 0.45);
+}
+.skeuo-btn.accent {
+    background: linear-gradient(180deg, #8df56b 0%, #37a822 55%, #237414 100%);
+    color: #ffffff;
+    border-color: #184f0e;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.45);
+}
+
+.session-badge {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e9feff;
+    background: linear-gradient(180deg, #1b3668, #0e1b36);
+    border: 1px solid var(--y2k-cyan);
+}
+
+/* Classic bevel тулбар */
+.bevel-toolbar {
+    margin-top: 10px;
+    padding: 7px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: var(--classic-gray);
+    border-top: 2px solid var(--bevel-hi);
+    border-left: 2px solid var(--bevel-hi);
+    border-right: 2px solid var(--bevel-dark);
+    border-bottom: 2px solid var(--bevel-dark);
+}
+.toolbar-label { font-weight: 700; font-size: 12px; margin-right: 4px; }
+.toolbar-spacer { flex: 1; }
+
+.classic-chip, .classic-link {
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12px;
+    color: var(--ink);
+    padding: 3px 9px;
+    background: var(--classic-light);
+    border-top: 1px solid var(--bevel-hi);
+    border-left: 1px solid var(--bevel-hi);
+    border-right: 1px solid var(--bevel-lo);
+    border-bottom: 1px solid var(--bevel-lo);
+}
+.classic-chip.active {
+    background: #1f56c8;
+    color: #fff;
+    border-color: #0e2c6b;
+}
+
+/* Панели Luna + Classic */
+.view-section { display: none; margin-top: 14px; }
+.view-section.active { display: block; }
+
+.luna-panel {
+    border-radius: 7px 7px 4px 4px;
+    overflow: hidden;
+    border: 2px solid #0e46b8;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    background: var(--classic-light);
+}
+
+.luna-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.55);
+    background: linear-gradient(180deg, #3c8dff 0%, var(--luna-top) 18%, var(--luna-mid) 82%, var(--luna-bot) 100%);
+}
+
+.led-dot {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #0d2612;
+    color: #7dff7a;
+    border: 1px solid #48b846;
+}
+
+.classic-body {
+    padding: 16px;
+    background: var(--classic-light);
+    border-top: 2px solid var(--bevel-hi);
+}
+
+.hero-copy h1 { font-size: 21px; color: #0e2c6b; margin-bottom: 6px; }
+.hero-copy p { color: #363b47; }
+
+.cards-stack { margin-top: 14px; display: flex; flex-direction: column; gap: 14px; }
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.frame-well {
+    padding: 5px;
+    background: var(--classic-gray);
+    border-top: 2px solid var(--bevel-lo);
+    border-left: 2px solid var(--bevel-lo);
+    border-right: 2px solid var(--bevel-hi);
+    border-bottom: 2px solid var(--bevel-hi);
+}
+.frame-well img { width: 100%; height: auto; display: block; }
+.img-missing {
+    padding: 48px 12px;
+    text-align: center;
+    font-size: 12px;
+    background: #c8ccd4;
+    color: #2c313c;
+}
+
+.movie-text h2 { font-size: 19px; color: #0e2c6b; margin-bottom: 8px; }
+.movie-text p { line-height: 1.58; margin-bottom: 12px; }
+.card-actions { margin-top: 6px; }
+
+/* Утопленные боксы Classic */
+.inset-box {
+    padding: 9px 11px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    border-top: 2px solid var(--bevel-lo);
+    border-left: 2px solid var(--bevel-lo);
+    border-right: 1px solid var(--bevel-hi);
+    border-bottom: 1px solid var(--bevel-hi);
+}
+.inset-box p { margin-top: 4px; font-size: 12px; }
+
+.club-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; }
+.chat-feed { max-height: 320px; overflow-y: auto; margin-bottom: 10px; }
+.chat-form { display: flex; gap: 8px; }
+
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.field-label { display: flex; flex-direction: column; gap: 5px; font-weight: 700; font-size: 12px; }
+
+.inset-input {
+    width: 100%;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    background: #ffffff;
+    color: var(--ink);
+    border-top: 2px solid var(--bevel-lo);
+    border-left: 2px solid var(--bevel-lo);
+    border-right: 1px solid var(--bevel-hi);
+    border-bottom: 1px solid var(--bevel-hi);
+}
+
+.muted { color: #555b69; font-size: 12px; }
+
+.classic-footer {
+    margin-top: 18px;
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #202838;
+    background: var(--classic-gray);
+    border-top: 2px solid var(--bevel-hi);
+    border-left: 2px solid var(--bevel-hi);
+    border-right: 2px solid var(--bevel-dark);
+    border-bottom: 2px solid var(--bevel-dark);
+}
+
+@media (max-width: 760px) {
+    .movie-grid, .club-grid { grid-template-columns: 1fr; }
+    .toolbar-spacer { display: none; }
+}
+/* DIGITAL PORTRAIT BACKGROUND — canvas behind the site, visible in both side gutters. */
+#digital-portrait-bg {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+.y2k-grid-bg { z-index: 1; }
+.site-shell { z-index: 2; }
+
+/* Clean background canvas + portrait visibility in side gutters */
+#digital-portrait-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+    opacity: 0.85;
+}
+body::before {
+    content: none;
+}
+.y2k-grid-bg { z-index: 1; opacity: 0.18; }
+.site-shell, .private-shell { position: relative; z-index: 2; }
+body > .site-footer, .site-shell ~ .site-footer, .site-footer ~ .site-footer { display: none; }
+@media (max-width: 768px) {
+    #digital-portrait-bg { display: none; }
+}
+
+
+/* === PS2 Blue Vintage Override (Ламповый синий + Девочка строго по бокам) === */
+:root {
+    --luna-top: #5ea8ff !important;
+    --luna-mid: #1d62d6 !important;
+    --luna-bot: #0c357d !important;
+    --y2k-cyan: #7cc4ff !important;
+    --y2k-cobalt: #0c2654 !important;
+}
+
+html, body {
+    background: #061224 !important;
+}
+
+body {
+    background:
+        radial-gradient(circle at 18% 15%, rgba(86, 168, 255, 0.34), transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(36, 108, 224, 0.30), transparent 58%),
+        linear-gradient(160deg, #071429 0%, #0e274d 50%, #061121 100%) !important;
+}
+
+/* Ламповое синее свечение в стиле PS2 */
+.ps2-amber-glare {
+    position: fixed;
+    inset: -14%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 42% 65% at 22% 55%, rgba(92, 178, 255, 0.24), transparent 72%),
+        radial-gradient(ellipse 35% 55% at 78% 30%, rgba(44, 118, 240, 0.22), transparent 72%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(110, 185, 255, 0) 0px,
+            rgba(110, 185, 255, 0.06) 26px,
+            rgba(45, 115, 255, 0) 62px
+        );
+    filter: blur(18px);
+    animation: ps2BlueSweep 10s ease-in-out infinite alternate;
+}
+
+@keyframes ps2BlueSweep {
+    0% { transform: translate3d(-2%, 1%, 0) scale(1); opacity: 0.72; }
+    100% { transform: translate3d(3%, -2%, 0) scale(1.06); opacity: 1; }
+}
+
+/* Девочка строго по бокам (не на весь экран!) */
+.bg-girl-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background: none !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    opacity: 1 !important;
+}
+
+.bg-girl-backdrop::before,
+.bg-girl-backdrop::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: max(0px, calc((100vw - 1040px) / 2));
+    max-width: 340px;
+    background-image: url("../images/bg-girl.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.42;
+    /* Мягкий ламповый синий оттенок */
+    filter: brightness(0.85) contrast(1.08) saturate(0.75) hue-rotate(185deg) sepia(0.32);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.bg-girl-backdrop::before {
+    left: 0;
+    border-right: 1px solid rgba(114, 178, 255, 0.25);
+    mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0) 100%);
+}
+
+.bg-girl-backdrop::after {
+    right: 0;
+    transform: scaleX(-1);
+    border-right: 1px solid rgba(114, 178, 255, 0.25);
+    mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 55%, rgba(0,0,0,0) 100%);
+}
+
+/* Шапка и панели окон — ламповый синий Windows XP Luna */
+.chrome-header {
+    background: linear-gradient(180deg, #5ba4ff 0%, #1d62d6 50%, #0e3d94 100%) !important;
+    border-color: #09255c !important;
+}
+
+.luna-bar,
+.xp-window-title,
+.panel-header,
+.section-bar {
+    background: linear-gradient(180deg, #4b94ff 0%, #1c62d6 22%, #0e47a8 85%, #1956c2 100%) !important;
+    border-color: #092c6b !important;
+}
+
+.luna-panel {
+    border-color: #0e4094 !important;
+}
+
+.skeuo-btn.active,
+.btn-primary,
+.watch-btn {
+    background: linear-gradient(180deg, #4da3ff 0%, #1660df 55%, #0d42a6 100%) !important;
+    border-color: #082866 !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 1120px) {
+    .bg-girl-backdrop::before,
+    .bg-girl-backdrop::after {
+        display: none;
+    }
+}
