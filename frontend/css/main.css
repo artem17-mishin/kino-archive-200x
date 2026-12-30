@@ -4,11 +4,11 @@
     --bevel-hi: #ffffff;
     --bevel-lo: #808080;
     --bevel-dark: #404040;
-    --luna-top: #5ea8ff;
-    --luna-mid: #1d62d6;
-    --luna-bot: #0c357d;
-    --y2k-cyan: #7cc4ff;
-    --y2k-cobalt: #0c2654;
+    --luna-top: #0a6cff;
+    --luna-mid: #1f56c8;
+    --luna-bot: #10348c;
+    --y2k-cyan: #67f3ff;
+    --y2k-cobalt: #1b2856;
     --ink: #141720;
 }
 
@@ -281,198 +281,242 @@ body {
     .movie-grid, .club-grid { grid-template-columns: 1fr; }
     .toolbar-spacer { display: none; }
 }
-/* DIGITAL PORTRAIT BACKGROUND — canvas behind the site, visible in both side gutters. */
-#digital-portrait-bg {
+
+/* CALM digital portrait background */
+#digital-calm {
     position: fixed;
-    inset: 0;
-    display: block;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
     z-index: 0;
+    pointer-events: none;
+    top: 50%;
+    right: max(1.5vw, calc((100vw - 1500px) / 2));
+    transform: translateY(-50%);
+    width: min(42vw, 610px);
+    height: min(88vh, 810px);
+    opacity: .72;
+    filter: saturate(1.15) drop-shadow(0 0 28px rgba(37, 195, 255, .16));
+    mix-blend-mode: screen;
 }
-.y2k-grid-bg { z-index: 1; }
+.y2k-grid-bg { z-index: 1; opacity: .42; }
 .site-shell { z-index: 2; }
+@media (max-width: 760px) {
+    #digital-calm {
+        right: -8vw;
+        width: 74vw;
+        height: 68vh;
+        opacity: .30;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #digital-calm { opacity: .24; }
+}
 
-/* Clean background canvas + portrait visibility in side gutters */
-#digital-portrait-bg {
+
+/* CALM digital portrait background */
+#digital-calm {
     position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
     z-index: 0;
     pointer-events: none;
-    display: block;
-    opacity: 0.85;
+    top: 50%;
+    right: max(1.5vw, calc((100vw - 1500px) / 2));
+    transform: translateY(-50%);
+    width: min(42vw, 610px);
+    height: min(88vh, 810px);
+    opacity: .72;
+    filter: saturate(1.15) drop-shadow(0 0 28px rgba(37, 195, 255, .16));
+    mix-blend-mode: screen;
 }
-body::before {
-    content: none;
+.y2k-grid-bg { z-index: 1; opacity: .42; }
+.site-shell { z-index: 2; }
+@media (max-width: 760px) {
+    #digital-calm {
+        right: -8vw;
+        width: 74vw;
+        height: 68vh;
+        opacity: .30;
+    }
 }
-.y2k-grid-bg { z-index: 1; opacity: 0.18; }
-.site-shell, .private-shell { position: relative; z-index: 2; }
-body > .site-footer, .site-shell ~ .site-footer, .site-footer ~ .site-footer { display: none; }
-@media (max-width: 768px) {
-    #digital-portrait-bg { display: none; }
-}
-
-
-/* === KINO // ARCHIVE 200X — PS2 Blue CRT Edition (по ТЗ) === */
-:root {
-    --luna-top: #4A90C4 !important;
-    --luna-mid: #1A568C !important;
-    --luna-bot: #003366 !important;
-    --y2k-cyan: #7CB3DC !important;
-    --y2k-cobalt: #003366 !important;
-    --xp-heading: #003399 !important;
-    --cream-bg: #ECE9D8 !important;
+@media (prefers-reduced-motion: reduce) {
+    #digital-calm { opacity: .24; }
 }
 
-html, body, button, input, select, textarea, .skeuo-btn, .chrome-header, .xp-window, h1, h2, h3, p, a, span {
-    font-family: "Tahoma", "MS Sans Serif", "Verdana", sans-serif !important;
-    -webkit-font-smoothing: subpixel-antialiased;
-    text-rendering: optimizeLegibility;
-}
+.private-shell { position: relative; z-index: 2; }
 
-html, body {
-    background: #0B1F3A !important;
-    font-size: 12px !important;
+
+/* ==========================================
+   KINO ARCHIVE 200X — CALM DIGITAL BACKGROUND
+   ========================================== */
+
+html {
+    background: #030811;
 }
 
 body {
-    background:
-        radial-gradient(circle at 20% 15%, rgba(74, 144, 196, 0.38), transparent 52%),
-        radial-gradient(circle at 80% 78%, rgba(255, 224, 178, 0.14), transparent 55%),
-        linear-gradient(165deg, #003366 0%, #1F4E79 48%, #2E3440 100%) !important;
+    background: transparent !important;
+    position: relative;
+    isolation: isolate;
 }
 
-/* Bloom-свечение и лёгкие блики (lens flare) PS2 / начала 2000-х */
-.ps2-amber-glare {
+/* Canvas с цифровым портретом */
+#calm-digital-bg {
     position: fixed;
-    inset: -12%;
-    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    display: block;
     pointer-events: none;
     background:
-        radial-gradient(circle at 22% 24%, rgba(255, 240, 200, 0.16) 0%, rgba(74, 144, 196, 0.22) 22%, transparent 55%),
-        radial-gradient(ellipse 38% 55% at 78% 35%, rgba(74, 144, 196, 0.20), transparent 68%),
-        radial-gradient(circle at 68% 72%, rgba(255, 225, 175, 0.10), transparent 45%);
-    filter: blur(18px);
-    animation: ps2CrtBloom 11s ease-in-out infinite alternate;
+        radial-gradient(ellipse at 50% 45%,
+        #10243a 0%,
+        #071323 48%,
+        #02050b 100%);
 }
 
-@keyframes ps2CrtBloom {
-    0% { transform: translate3d(-1.5%, 1%, 0) scale(1); opacity: 0.78; }
-    100% { transform: translate3d(2%, -1.5%, 0) scale(1.04); opacity: 1; }
+/* Не позволяем фону перекрывать интерфейс */
+body > *:not(#calm-digital-bg) {
+    position: relative;
 }
 
-/* Девочка строго по бокам: opacity 0.20, blur 6px, жёлто-синее тонирование */
-.bg-girl-backdrop {
-    position: fixed !important;
-    inset: 0 !important;
-    width: auto !important;
-    height: auto !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-    background: none !important;
-    filter: none !important;
-    mix-blend-mode: normal !important;
-    mask-image: none !important;
-    -webkit-mask-image: none !important;
-    opacity: 1 !important;
-}
-
-.bg-girl-backdrop::before,
-.bg-girl-backdrop::after {
+/* Затемнение под текст и панели */
+body::before {
     content: "";
     position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(2, 7, 15, .35),
+            transparent 45%,
+            rgba(2, 7, 15, .35)
+        );
+}
+
+/* Уважаем системную настройку уменьшения анимации */
+@media (prefers-reduced-motion: reduce) {
+    #calm-digital-bg {
+        opacity: .55;
+    }
+}
+/* =========================================
+   KINO ARCHIVE 200X — DIGITAL PORTRAIT
+   ========================================= */
+
+html,
+body {
+    min-height: 100%;
+    background: #050609 !important;
+}
+
+#digital-portrait-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+/* Основной сайт всегда выше анимации */
+#digital-portrait-bg {
+    position: fixed !important;
     top: 0;
-    bottom: 0;
-    width: max(0px, calc((100vw - 1040px) / 2));
-    max-width: 320px;
-    background-image: url("../images/bg-girl.jpg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center center;
-    opacity: 0.20;
-    filter: blur(6px) sepia(0.35) hue-rotate(175deg) saturate(0.85) brightness(0.95);
-    mix-blend-mode: screen;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
     pointer-events: none;
 }
 
-.bg-girl-backdrop::before {
-    left: 0;
-    mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
-    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
+.site-shell {
+    position: relative;
+    z-index: 2;
 }
 
-.bg-girl-backdrop::after {
-    right: 0;
-    transform: scaleX(-1);
-    mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
-    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%);
+/* Убираем старую геометрическую сетку */
+.y2k-grid-bg,
+.geometry-background,
+.cube-background {
+    display: none !important;
 }
 
-/* Шапка и заголовки карточек: #003366 -> #4A90C4 с мягким bloom-ореолом */
-.chrome-header {
-    background: linear-gradient(180deg, #4A90C4 0%, #1F5B94 52%, #003366 100%) !important;
-    border: 1px solid #002244 !important;
-    box-shadow: 0 0 18px rgba(74, 144, 196, 0.35), 0 6px 18px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 248, 225, 0.45) !important;
+/* Не даём фону перекрывать интерфейс */
+.site-shell {
+    position: relative;
+    z-index: 2;
 }
 
-.luna-bar,
-.xp-window-title,
-.panel-header,
-.section-bar {
-    background: linear-gradient(180deg, #4A90C4 0%, #236199 28%, #003366 95%) !important;
-    border-color: #002244 !important;
-    color: #FFFDF7 !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    text-shadow: 0 1px 2px rgba(0, 15, 35, 0.75) !important;
-}
-
-.luna-panel {
-    border: 2px solid #003366 !important;
-    background: var(--cream-bg) !important;
-    box-shadow: 0 0 14px rgba(74, 144, 196, 0.22), 0 8px 20px rgba(0, 0, 0, 0.38) !important;
-}
-
-.classic-body {
-    background: linear-gradient(180deg, #F3EFE2 0%, #ECE9D8 100%) !important;
-    font-size: 12px !important;
-}
-
-/* Шрифты Windows XP */
-h1, .hero-copy h1, .movie-text h2 {
-    font-family: "Tahoma", sans-serif !important;
-    font-weight: 700 !important;
-    font-size: 16px !important;
-    color: #003399 !important;
-}
-
-.movie-text p, .hero-copy p {
-    font-family: "Tahoma", sans-serif !important;
-    font-size: 12px !important;
-    line-height: 1.52 !important;
-    color: #1F242D !important;
-}
-
-.skeuo-btn, .classic-chip, .classic-link {
-    font-family: "Tahoma", sans-serif !important;
-    font-size: 11px !important;
-}
-
-.skeuo-btn.active,
-.btn-primary,
-.watch-btn {
-    background: linear-gradient(180deg, #4A90C4 0%, #1B5A94 55%, #003366 100%) !important;
-    border-color: #002244 !important;
-    color: #FFFDF7 !important;
-    box-shadow: 0 0 10px rgba(74, 144, 196, 0.45), inset 0 1px 0 rgba(255, 250, 235, 0.5) !important;
-}
-
-@media (max-width: 1120px) {
-    .bg-girl-backdrop::before,
-    .bg-girl-backdrop::after {
-        display: none;
+/* На телефонах фон не должен мешать чтению */
+@media (max-width: 760px) {
+    #digital-portrait-bg {
+        opacity: 0.25;
     }
+}
+/* Calm blue glass UI — smoother contrast and responsive layout */
+:root {
+  --classic-gray: rgba(20, 53, 91, .88);
+  --classic-light: rgba(229, 240, 251, .94);
+  --bevel-hi: rgba(183, 220, 255, .9);
+  --bevel-lo: #47749e;
+  --bevel-dark: #16395f;
+}
+html, body { background: #071426 !important; }
+body { overflow-x: hidden; }
+#digital-portrait-bg { position: fixed !important; inset: 0; z-index: 0 !important; width: 100%; height: 100%; pointer-events: none; }
+.y2k-grid-bg { display: none !important; }
+.site-shell, .private-shell { position: relative; z-index: 2; }
+.bevel-toolbar {
+  background: linear-gradient(135deg, rgba(25, 83, 137, .86), rgba(15, 48, 87, .88));
+  border: 1px solid rgba(125, 190, 242, .7);
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(0, 12, 30, .22), inset 0 1px rgba(255,255,255,.16);
+  color: #edf7ff;
+}
+.toolbar-label { color: #edf7ff; }
+.classic-chip, .classic-link {
+  color: #eaf6ff;
+  background: rgba(72, 132, 190, .28);
+  border: 1px solid rgba(157, 207, 248, .48);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.classic-chip.active { background: linear-gradient(180deg, #438fd0, #205b9d); border-color: #8bc8f4; }
+.luna-panel { box-shadow: 0 8px 22px rgba(0, 10, 25, .2); }
+.chrome-header { box-shadow: 0 5px 18px rgba(0, 12, 30, .22), inset 0 1px 0 #fff; }
+.skeuo-btn, .classic-chip, .classic-link { transition: background-color .18s ease, border-color .18s ease; }
+.skeuo-btn.active { box-shadow: inset 0 1px 2px rgba(255,255,255,.45), 0 2px 7px rgba(20,100,190,.2); }
+@media (max-width: 760px) {
+  .site-shell { width: 100%; padding: 10px 10px 24px; }
+  .chrome-header { align-items: stretch; gap: 10px; padding: 11px; }
+  .brand-block { min-width: 0; }
+  .brand-title { font-size: 14px; }
+  .brand-sub { font-size: 10px; }
+  .tab-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 7px; }
+  .skeuo-btn { min-height: 38px; padding: 8px 7px; text-align: center; }
+  .session-badge { align-self: flex-start; }
+  .bevel-toolbar { padding: 9px; gap: 7px; }
+  .toolbar-spacer { display: none; }
+  .classic-chip, .classic-link { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+  .view-section { margin-top: 10px; }
+  .classic-body { padding: 12px; background: rgba(229,240,251,.91); }
+  .movie-grid, .club-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .movie-grid { align-items: start; }
+  .movie-grid .frame-well { max-width: 100%; }
+  .movie-text h2 { font-size: 18px; }
+  .chat-form { flex-wrap: wrap; }
+  .chat-form .inset-input { min-width: 0; flex: 1 1 180px; }
+  .classic-footer { flex-wrap: wrap; gap: 6px; }
+  #digital-portrait-bg { opacity: .54; }
+}
+@media (max-width: 380px) {
+  .site-shell { padding-left: 7px; padding-right: 7px; }
+  .classic-body { padding: 9px; }
+  .brand-title { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  #digital-portrait-bg { opacity: .38; }
 }
