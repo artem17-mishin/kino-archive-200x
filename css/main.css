@@ -520,3 +520,105 @@ body { overflow-x: hidden; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   #digital-portrait-bg { opacity: .38; }
 }
+
+
+/* ==========================================
+   FINAL CALM BACKGROUND — SYMMETRIC PORTRAIT
+   ========================================== */
+
+html,
+body {
+    min-height: 100%;
+    background: #071426 !important;
+    overflow-x: hidden;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Цифровой портрет */
+#digital-portrait-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 0 !important;
+    display: block !important;
+    pointer-events: none !important;
+    opacity: 1 !important;
+}
+
+/* Сайт находится поверх фоновой мозаики */
+.site-shell,
+.private-shell {
+    position: relative;
+    z-index: 2 !important;
+}
+
+/* Центральные панели остаются читаемыми */
+.luna-panel {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Мобильная версия */
+@media (max-width: 760px) {
+
+    #digital-portrait-bg {
+        opacity: 0.85 !important;
+    }
+
+    .site-shell {
+        width: 100%;
+        padding: 10px 9px 24px;
+    }
+
+    .private-shell {
+        width: 100%;
+    }
+
+    .chrome-header {
+        width: 100%;
+    }
+
+    .movie-grid,
+    .club-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .frame-well img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Маленькие телефоны */
+@media (max-width: 380px) {
+
+    .site-shell {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .classic-body {
+        padding: 9px;
+    }
+
+    .brand-title {
+        font-size: 12px;
+    }
+}
+
+/* Уменьшение движения по настройкам устройства */
+@media (prefers-reduced-motion: reduce) {
+
+    #digital-portrait-bg {
+        opacity: 0.65 !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
