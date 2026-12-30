@@ -9,10 +9,12 @@
     <link rel="icon" type="image/jpeg" href="images/favicon.jpg">
 </head>
 <body>
+    <canvas id="side-left" class="side-mosaic" aria-hidden="true"></canvas>
+    <canvas id="side-right" class="side-mosaic" aria-hidden="true"></canvas>
     <div class="bg-girl-backdrop" aria-hidden="true"></div>
     <div class="ps2-amber-glare" aria-hidden="true"></div>
-    <canvas id="digital-portrait-bg" aria-hidden="true"></canvas>
-    <div class="y2k-grid-bg" aria-hidden="true"></div>
+    <canvas id="digital-portrait-bg"></canvas>
+        <div class="y2k-grid-bg" aria-hidden="true"></div>
 
     <div class="site-shell">
         <!-- Верхняя хромированная шапка в духе Y2K + Luna -->
@@ -514,7 +516,8 @@
             input.value = '';
         });
     </script>
-    <script src="js/auth.js" defer></script>
+    
     <script src="js/digital-background.js" defer></script>
+    <script src="js/side-mosaic.js" defer></script>
 </body>
 </html>

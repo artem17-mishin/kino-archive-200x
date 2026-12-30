@@ -637,3 +637,38 @@ h1, .hero-copy h1, .movie-text h2 {
         display: none;
     }
 }
+
+/* === Side Mosaic Background (120px panels + blue center shell) === */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: #0a1628 !important;
+}
+
+.side-mosaic {
+    position: fixed;
+    top: 0;
+    width: 120px;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#side-left {
+    left: 0;
+}
+
+#side-right {
+    right: 0;
+}
+
+.site-shell {
+    position: relative;
+    z-index: 1;
+    margin: 0 auto;
+    max-width: 1200px;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
